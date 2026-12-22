@@ -1,4 +1,3 @@
-
 def calculate_energy(power_watts, runtime_seconds, number_of_runs=1):
     """
     Estimate energy consumption for a computing workload.
@@ -33,15 +32,33 @@ def calculate_energy(power_watts, runtime_seconds, number_of_runs=1):
 
 
 def compare_workloads(workload_a, workload_b):
-    """Compare the estimated energy consumption of two workloads."""
+    """
+    Compare the estimated energy consumption of two workloads.
+    """
 
-    if workload_a["total_energy_wh"] < workload_b["total_energy_wh"]:
+    energy_a = workload_a["total_energy_wh"]
+    energy_b = workload_b["total_energy_wh"]
+
+    if energy_a < energy_b:
         more_efficient = "Workload A"
-    elif workload_b["total_energy_wh"] < workload_a["total_energy_wh"]:
+    elif energy_b < energy_a:
         more_efficient = "Workload B"
     else:
         more_efficient = "Both workloads consume equal energy."
 
+    energy_difference = abs(energy_a - energy_b)
+
+    higher_energy = max(energy_a, energy_b)
+
+    if higher_energy == 0:
+        savings_percent = 0.0
+    else:
+        savings_percent = (
+            energy_difference / higher_energy
+        ) * 100
+
     return {
-        "more_energy_efficient": more_efficient
+        "more_energy_efficient": more_efficient,
+        "energy_difference_wh": energy_difference,
+        "energy_savings_percent": savings_percent
     }
