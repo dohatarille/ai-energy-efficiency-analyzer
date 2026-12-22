@@ -1,0 +1,5 @@
+workload,power_watts,runtime_seconds,number_of_runs
+Workload A,100,60,10
+Workload B,75,60,10
+Workload C,150,30,10
+Workload D,50,120,10
