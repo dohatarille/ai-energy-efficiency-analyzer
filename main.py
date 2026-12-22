@@ -65,9 +65,11 @@ def main():
     print("COMPARISON")
     print("-" * 50)
 
-    print(f"More energy-efficient: {comparison['more_energy_efficient']}")
+   print(f"More energy-efficient: {comparison['more_energy_efficient']}")
+print(f"Energy difference: {comparison['energy_difference_wh']:.6f} Wh")
+print(f"Percentage difference: {comparison['energy_savings_percent']:.2f}%")
 
-    print("\nAnalysis complete!")
+print("\nAnalysis complete!")
 
 
 if __name__ == "__main__":
